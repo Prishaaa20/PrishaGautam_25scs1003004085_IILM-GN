@@ -1,0 +1,46 @@
+const int phPin = A0;
+const int ledAcid = 2;
+const int ledNeutral = 3;
+const int ledAlkaline = 4;
+
+float voltage = 0.0;
+float phValue = 0.0;
+
+void setup() {
+Serial.begin(9600);
+
+pinMode(ledAcid, OUTPUT);
+pinMode(ledNeutral, OUTPUT);
+pinMode(ledAlkaline, OUTPUT);
+}
+
+void loop() {
+int sensorValue = analogRead(phPin);
+
+// Convert analog value to voltage
+voltage = sensorValue * (5.0 / 1023.0);
+
+// Convert voltage to pH (adjust after calibration)
+phValue = 7 + ((2.5 - voltage) * 3.5);
+
+Serial.print("pH Value: ");
+Serial.println(phValue);
+
+// Turn OFF all LEDs
+digitalWrite(ledAcid, LOW);
+digitalWrite(ledNeutral, LOW);
+digitalWrite(ledAlkaline, LOW);
+
+// LED indication based on pH value
+if (phValue < 6.5) {
+digitalWrite(ledAcid, HIGH);
+}
+else if (phValue >= 6.5 && phValue <= 7.5) {
+digitalWrite(ledNeutral, HIGH);
+}
+else {
+digitalWrite(ledAlkaline, HIGH);
+}
+
+delay(1000);
+}
